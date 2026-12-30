@@ -100,7 +100,7 @@ to the ariadne graph, we may
 
 - Open an issue 
 
-Reach us 
+Reach us on Zulip
 
 # Reproducibility
 
