@@ -171,7 +171,7 @@ By default, `ariadne` uses the latest available resource releases.
 
 ```{r res-defaults}
 # List available resource versions
-versions <- listResourceVersions(default = TRUE)
+versions <- listVersions(default = TRUE)
 
 # View versions
 datatable(versions)

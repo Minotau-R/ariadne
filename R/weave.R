@@ -302,7 +302,9 @@ setMethod("weavePath", signature = c(graph = "igraph"),
     # Fetch linkmap from file
     }else{
         # Get file path to cached resource
-        cached <- .cache_resource(g$url, g$source, g$specFrom, g$specTo)
+        cached <- .cache_resource(
+            g$specFrom, g$specTo, g$source, g$version, g$url
+        )
         # If initial values are given
         if( is_init ){
             # Filter linkmap before importing

@@ -62,6 +62,8 @@ setMethod("linkNames", signature = c(graph = "igraph"),
     g <- node_df[node_df$name == x, , drop = FALSE]
     # Get specific name of x for source database
     g$spec <- .generic2specific(g, node_df, "name")
+    # Specify file-based resource version
+    if( !is.na(g$url) ) g$version <- graph_attr(graph, "versions")[[g$source]]
     # Map ids and names to one another
     name_links <- .fetch_node(g, ids, names)
     # Return empty object if no names are available
@@ -108,7 +110,7 @@ setMethod("linkNames", signature = c(graph = "igraph"),
             name_col <- stri_replace_first_fixed(name_col, "_id", "")
         }
         # Get file path to cached resource
-        cached <- .cache_resource(g$url, g$source, g$spec, name_col)
+        cached <- .cache_resource(g$spec, name_col, g$source, g$version, g$url)
         # If initial values are given
         if( is_init ){
             # Filter linkmap before importing

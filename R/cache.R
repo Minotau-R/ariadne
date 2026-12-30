@@ -2,11 +2,11 @@
 #' @importFrom BiocFileCache bfcquery
 #' @importFrom arrow write_parquet
 #' @importFrom stringi stri_c stri_replace_first_fixed stri_replace_first_regex
-.cache_resource <- function(url, res.name, from, to){
+.cache_resource <- function(from, to, res.name, version, url){
     # Initialise cache
     bfc <- .init_cache()
-    # Build resource name
-    rname <- file.path(res.name, paste(from, to, sep = "2"))
+    # Build cached file path
+    rname <- file.path(res.name, version, paste(from, to, sep = "2"))
     # Check if preprocessed file is cached
     cached <- bfcquery(bfc, rname)$rpath
     # Return preprocessed file if available

@@ -47,7 +47,8 @@ graph <- ariadne(force = TRUE)
 }
 \seealso{
 \itemize{
-\item \code{\link{listResourceVersions}}
+\item \code{\link{listResources}}
+\item \code{\link{listVersions}}
 \item ariadneDB: \url{https://github.com/Minotau-R/ariadneDB}
 \item Zenodo: \url{https://zenodo.org/records/18788725}
 }
