@@ -1,9 +1,9 @@
 #' Consult catalogue of resources registered in the ariadne database
 #' 
-#' @name listResourceCatalogue
+#' @name listResources
 #' 
 #' @description
-#' listResourceCatalogue provides useful information about the available
+#' listResources provides useful information about the available
 #' resources, including related license of usage and primary publications.
 #' 
 #' @returns A data.frame with information on registered resources.
@@ -12,12 +12,12 @@
 #' 
 #' @examples
 #' # View all available resources
-#' listResourceCatalogue()
+#' listResources()
 NULL
 
 #' @export
-#' @rdname listResourceCatalogue
-listResourceCatalogue <- function(){
+#' @rdname listResources
+listResources <- function(){
     # Retrieve catalogue of resources
     meta <- resourceCatalogue
     return(meta)
@@ -26,10 +26,10 @@ listResourceCatalogue <- function(){
 
 #' List resource versions registered in the ariadne database
 #' 
-#' @name listResourceVersions
+#' @name listVersions
 #' 
 #' @description
-#' listResourceVersions shows the available versions for the different resources
+#' listVersions shows the available versions for the different resources
 #' registered in the ariadne database. Any of those versions can be passed to
 #' \code{\link{ariadne}}. Resources labelled with \code{"latest"} cannot be
 #' versioned as they are dynamically accessed via their API or SPARQL endpoint.
@@ -43,15 +43,15 @@ listResourceCatalogue <- function(){
 #' 
 #' @examples
 #' # View all available resource versions
-#' listResourceVersions()
+#' listVersions()
 #' 
 #' # View default resource versions
-#' listResourceVersions(default = TRUE)
+#' listVersions(default = TRUE)
 NULL
 
 #' @export
-#' @rdname listResourceVersions
-listResourceVersions <- function(default = FALSE){
+#' @rdname listVersions
+listVersions <- function(default = FALSE){
     if( length(default) != 1L || !is.logical(default) || is.na(default) ){
         stop("'default' must be TRUE or FALSE.", call. = FALSE)
     }

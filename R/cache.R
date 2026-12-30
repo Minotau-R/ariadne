@@ -2,15 +2,16 @@
 #' @importFrom BiocFileCache bfcquery
 #' @importFrom arrow write_parquet
 #' @importFrom stringi stri_c stri_replace_first_fixed stri_replace_first_regex
-.cache_resource <- function(url, res.name, from, to){
+.cache_resource <- function(from, to, specFrom, specTo,
+    res.name, version, url, force){
     # Initialise cache
     bfc <- .init_cache()
-    # Build resource name
-    rname <- file.path(res.name, paste(from, to, sep = "2"))
+    # Build cached file path
+    rname <- file.path(res.name, version, paste(from, to, sep = "2"))
     # Check if preprocessed file is cached
     cached <- bfcquery(bfc, rname)$rpath
     # Return preprocessed file if available
-    if( length(cached) > 0L ) return(cached[1])
+    if( !force && length(cached) > 0L ) return(cached[1])
     # Select function based on resource
     FUN <- switch(
         res.name,
@@ -20,7 +21,7 @@
                 identity)
         ),
         WoL = function(x){
-            if( from == "wol" && to != "protein" ){
+            if( from == "wol" && to != "metacyc_prt" ){
                 
                 is_uniref <- to == "uniref90"
                 
@@ -40,7 +41,7 @@
             }
         },
         BugSigDB = function(x){
-            is_name <- to == "bugsigdb_name"
+            is_name <- to == "name"
             val.cols <- if( is_name ) 1L else -c(1L, 2L)
             
            .process_one2many(x, val.cols = val.cols, skip = 1L,
@@ -55,7 +56,7 @@
         },
         TIGRFAMs = function(x) .process_one2one(
             x, header = FALSE, select = c(1L, 2L),
-            val.FUN = ifelse(from == "GO",
+            val.FUN = ifelse(from == "go",
                 function(vals) stri_replace_first_fixed(vals, "GO:", ""),
                 identity)
         ),
@@ -77,7 +78,7 @@
     # Preprocess data
     linkmap <- FUN(url)
     # Add colnames
-    if( res.name != "MSigDB" ) colnames(linkmap) <- c(from, to)
+    if( res.name != "MSigDB" ) colnames(linkmap) <- c(specFrom, specTo)
     # Store linkmap in cache as parquet file
     .add2cache(linkmap, rname, bfc)
     # Return path to cached preprocessed file

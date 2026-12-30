@@ -51,8 +51,8 @@ reference:
     contents:
       - linkNames
       - drawPath
-      - listResourceCatalogue
-      - listResourceVersions
+      - listResources
+      - listVersions
   - title: Work with output sets
     contents:
       - addSets

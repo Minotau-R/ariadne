@@ -6,8 +6,8 @@ export(ariadne)
 export(drawPath)
 export(getSets)
 export(linkNames)
-export(listResourceCatalogue)
-export(listResourceVersions)
+export(listResources)
+export(listVersions)
 export(plotPath)
 export(plotSets)
 export(processGeneFamilies)
@@ -58,7 +58,7 @@ importFrom(arrow,
   write_parquet
 )
 importFrom(data.table,
-  `:=`,
+  ":=",
   as.data.table,
   data.table,
   dcast,

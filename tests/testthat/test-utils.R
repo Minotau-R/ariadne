@@ -1,17 +1,17 @@
 test_that("utils", {
     
-    catalogue <- listResourceCatalogue()
+    catalogue <- listResources()
     
     expect_s3_class(catalogue, "data.frame")
     expect_named(catalogue, c("resource", "url", "license", "doi"))
     
     expect_error(
-        listResourceVersions(default = c(NA, NA)),
+        listVersions(default = c(NA, NA)),
         "'default' must be TRUE or FALSE."
     )
     
-    meta <- listResourceVersions()
-    default <- listResourceVersions(default = TRUE)
+    meta <- listVersions()
+    default <- listVersions(default = TRUE)
     
     expect_gt(anyDuplicated(meta$resource), 0L)
     expect_equal(anyDuplicated(default$resource), 0L)

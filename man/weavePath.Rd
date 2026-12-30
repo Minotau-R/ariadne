@@ -18,6 +18,7 @@ weaveComplex(graph, ...)
   init = NULL,
   prune = TRUE,
   use.names = TRUE,
+  force = FALSE,
   verbose = TRUE,
   timeout = 1e+06,
   ...
@@ -33,6 +34,7 @@ weaveComplex(graph, ...)
   init = NULL,
   prune = TRUE,
   use.names = TRUE,
+  force = FALSE,
   verbose = TRUE,
   timeout = 1e+06,
   ...
@@ -44,6 +46,7 @@ weaveComplex(graph, ...)
   threshold = 0,
   prune = TRUE,
   use.names = TRUE,
+  force = FALSE,
   verbose = TRUE,
   timeout = 1e+06,
   ...
@@ -60,6 +63,7 @@ weaveComplex(graph, ...)
   threshold = 0,
   prune = TRUE,
   use.names = TRUE,
+  force = FALSE,
   verbose = TRUE,
   timeout = 1e+06,
   ...
@@ -89,6 +93,9 @@ prune the following step. (Default: \code{TRUE})}
 
 \item{use.names}{\code{Logical scalar}. Should feature names be provided in
 the output in addition to feature identifiers. (Default: \code{TRUE})}
+
+\item{force}{\code{Logical scalar}. Whether the fetched resources should
+overwrite any previously cached files. (Default: \code{FALSE})}
 
 \item{verbose}{\code{Logical scalar}. Should messages be printed in the
 console. (Default: \code{TRUE})}

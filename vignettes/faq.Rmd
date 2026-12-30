@@ -55,7 +55,7 @@ know by opening a _resource request_ issue
 Yes, for example you can point to past BugSigDB and WoL releases with
 `ariadne(versions = list(BugSigDB = "v1.2.2", WoL = "v20April2021"))`. Available
 resources and their versions can be listed with `listResources()` and
-`listResourceVersions()`, respectively.
+`listVersions()`, respectively.
 
 **How does ariadne handle multiple resource versions?**
 
