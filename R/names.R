@@ -18,6 +18,9 @@
 #' @param names \code{Character vector}. A set of names to link to their
 #'   corresponding ids. (Default: \code{NULL})
 #' 
+#' @param force \code{Logical scalar}. Whether the fetched resources should
+#'   overwrite any previously cached files. (Default: \code{FALSE})
+#' 
 #' @param verbose \code{Logical scalar}. Should messages be printed in the
 #'   console. (Default: \code{TRUE})
 #' 
@@ -44,10 +47,10 @@ NULL
 
 #' @export
 #' @rdname linkNames
-#' @importFrom igraph as_data_frame
+#' @importFrom igraph as_data_frame graph_attr
 #' @importFrom multifactor linkmap
 setMethod("linkNames", signature = c(graph = "igraph"),
-    function(graph, x, ids = NULL, names = NULL, verbose = TRUE){
+    function(graph, x, ids = NULL, names = NULL, force = FALSE, verbose = TRUE){
     # Retrieve nodes data
     node_df <- as_data_frame(graph, what = "vertices")
     # Check that node exists
@@ -65,7 +68,7 @@ setMethod("linkNames", signature = c(graph = "igraph"),
     # Specify file-based resource version
     if( !is.na(g$url) ) g$version <- graph_attr(graph, "versions")[[g$source]]
     # Map ids and names to one another
-    name_links <- .fetch_node(g, ids, names)
+    name_links <- .fetch_node(g, ids, names, force)
     # Return empty object if no names are available
     if( is.null(name_links) ) return(NULL)
     # Select ids and names that matched an entry
@@ -89,7 +92,7 @@ setMethod("linkNames", signature = c(graph = "igraph"),
 #' @importFrom enviPathR epList
 #' @importFrom readr read_lines
 #' @importFrom rlang sym
-.fetch_node <- function(g, ids, names){
+.fetch_node <- function(g, ids, names, force){
     # Check if values exist
     is_init <- !is.null(ids)
     is_exit <- !is.null(names)
@@ -110,7 +113,9 @@ setMethod("linkNames", signature = c(graph = "igraph"),
             name_col <- stri_replace_first_fixed(name_col, "_id", "")
         }
         # Get file path to cached resource
-        cached <- .cache_resource(g$spec, name_col, g$source, g$version, g$url)
+        cached <- .cache_resource(
+            g$name, "name", g$spec, name_col, g$source, g$version, g$url, force
+        )
         # If initial values are given
         if( is_init ){
             # Filter linkmap before importing

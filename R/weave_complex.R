@@ -4,7 +4,7 @@
 #' @importFrom stats reformulate
 setMethod("weaveComplex", signature = c(graph = "data.frame"),
     function(graph, init = NULL, threshold = 0, prune = TRUE, use.names = TRUE,
-    verbose = TRUE, timeout = 1e6, ...){
+    force = FALSE, verbose = TRUE, timeout = 1e6, ...){
     # Derive formula from pathway dataframe
     by <- reformulate(graph$to[nrow(graph)], graph$from[1L])
     # Retrieve minimal graph for the pathway
@@ -12,7 +12,8 @@ setMethod("weaveComplex", signature = c(graph = "data.frame"),
     # Weave linkmap from minimal graph
     linkmap <- weaveComplex(
         graph, by, init = init, threshold = threshold, prune = prune,
-        use.names = use.names, verbose = verbose, timeout = timeout, ...
+        use.names = use.names, force = force, verbose = verbose,
+        timeout = timeout, ...
     )
     return(linkmap)
 })
@@ -25,8 +26,8 @@ setMethod("weaveComplex", signature = c(graph = "data.frame"),
 #' @importFrom Matrix summary
 setMethod("weaveComplex", signature = c(graph = "igraph"),
     function(graph, by, k = 1, include = NULL, exclude = NULL, res.name = NULL,
-    init = NULL, threshold = 0, prune = TRUE, use.names = TRUE, verbose = TRUE,
-    timeout = 1e6, ...){
+    init = NULL, threshold = 0, prune = TRUE, use.names = TRUE, force = FALSE,
+    verbose = TRUE, timeout = 1e6, ...){
     # Check threshold
     if( !is.numeric(threshold) || length(threshold) != 1L ||
         threshold < 0 || threshold > 1 ){
@@ -57,7 +58,7 @@ setMethod("weaveComplex", signature = c(graph = "igraph"),
     # Build multifactor from path linkmaps
     mf <- .build_path_mf(
         graph, inner_by, k, include, exclude, res.name,
-        init, prune, TRUE, verbose, timeout, ...
+        init, prune, TRUE, force, verbose, timeout, ...
     )
     # Set multifactor minimum size
     min_size <- ifelse(is_complex, 1L, 2L)

@@ -4,6 +4,7 @@ Changes in version 0.2.x
 * Replaced stringr with stringi
 * Revised SPARQL query strategy
 * Added include, exclude and force args to ariadne
+* Expanded caching to multiple resource versions
 
 Changes in version 0.1.X
 * Switched to S7

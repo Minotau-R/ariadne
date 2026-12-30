@@ -44,6 +44,9 @@
 #'   (including the limit). If \code{0}, all links are returned.
 #'   (Default: \code{0})
 #' 
+#' @param force \code{Logical scalar}. Whether the fetched resources should
+#'   overwrite any previously cached files. (Default: \code{FALSE})
+#' 
 #' @param verbose \code{Logical scalar}. Should messages be printed in the
 #'   console. (Default: \code{TRUE})
 #' 
@@ -107,8 +110,8 @@ NULL
 #' @rdname weavePath
 #' @importFrom stats reformulate
 setMethod("weavePath", signature = c(graph = "data.frame"),
-    function(graph, init = NULL, prune = TRUE, use.names = TRUE, verbose = TRUE,
-    timeout = 1e6, ...){
+    function(graph, init = NULL, prune = TRUE, use.names = TRUE, force = FALSE,
+    verbose = TRUE, timeout = 1e6, ...){
     # Derive formula from pathway dataframe
     by <- reformulate(graph$to[nrow(graph)], graph$from[1L])
     # Retrieve minimal graph for the pathway
@@ -116,7 +119,7 @@ setMethod("weavePath", signature = c(graph = "data.frame"),
     # Weave linkmap from minimal graph
     linkmap <- weavePath(
         graph, by, init = init, prune = prune, use.names = use.names,
-        verbose = verbose, timeout = timeout, ...
+        force = force, verbose = verbose, timeout = timeout, ...
     )
     return(linkmap)
 })
@@ -157,12 +160,12 @@ setMethod("weavePath", signature = c(graph = "data.frame"),
 #' @importFrom multifactor weave
 setMethod("weavePath", signature = c(graph = "igraph"),
     function(graph, by, k = 1, include = NULL, exclude = NULL, res.name = NULL,
-    init = NULL, prune = TRUE, use.names = TRUE, verbose = TRUE, timeout = 1e6,
-    ...){
+    init = NULL, prune = TRUE, use.names = TRUE, force = FALSE, verbose = TRUE,
+    timeout = 1e6, ...){
     # Build multifactor from path linkmaps
     mf <- .build_path_mf(
         graph, by, k, include, exclude, res.name,
-        init, prune, prune, verbose, timeout, ...
+        init, prune, prune, force, verbose, timeout, ...
     )
     # Weave desired linkmap from multifactor
     out <- weave(mf, by) |> as.data.frame()
@@ -176,7 +179,7 @@ setMethod("weavePath", signature = c(graph = "igraph"),
 #' @importFrom multifactor multifactor
 #' @importFrom stats na.omit reformulate
 .build_path_mf <- function(graph, by, k, include, exclude, res.name, init,
-    prune, prune.last, verbose, timeout, ...){
+    prune, prune.last, force, verbose, timeout, ...){
     # Check shared args
     if( !inherits(by, "formula") || !all(lengths(as.list(by)) == 1L ) ){
         stop("'by' must be a formula with one var per side.", call. = FALSE)
@@ -225,7 +228,7 @@ setMethod("weavePath", signature = c(graph = "igraph"),
         # Print step
         if( verbose ) message(g$initFrom, " -(", g$source, ")-> ", g$initTo)
         # Fetch linkmap
-        linkmap <- .fetch_edge(g, init, timeout, ...)
+        linkmap <- .fetch_edge(g, init, force, timeout, ...)
         # Add to linkmaps
         linkmaps[[paste0(g$from, "2", g$to)]] <- linkmap
         # Update init
@@ -244,7 +247,7 @@ setMethod("weavePath", signature = c(graph = "igraph"),
 #' @importFrom tidyselect all_of
 #' @importFrom enviPathR epLink
 #' @importFrom rlang sym
-.fetch_edge <- function(g, init, timeout, ...){
+.fetch_edge <- function(g, init, force, timeout, ...){
     # Check if init exists
     is_init <- !is.null(init)
     # Check edges where init is necessary
@@ -303,7 +306,8 @@ setMethod("weavePath", signature = c(graph = "igraph"),
     }else{
         # Get file path to cached resource
         cached <- .cache_resource(
-            g$specFrom, g$specTo, g$source, g$version, g$url
+            g$from, g$to, g$specFrom, g$specTo,
+            g$source, g$version, g$url, force
         )
         # If initial values are given
         if( is_init ){

@@ -7,7 +7,7 @@
 \usage{
 linkNames(graph, ...)
 
-\S4method{linkNames}{igraph}(graph, x, ids = NULL, names = NULL, verbose = TRUE)
+\S4method{linkNames}{igraph}(graph, x, ids = NULL, names = NULL, force = FALSE, verbose = TRUE)
 }
 \arguments{
 \item{graph}{An igraph object.}
@@ -22,6 +22,9 @@ corresponding names. (Default: \code{NULL})}
 
 \item{names}{\code{Character vector}. A set of names to link to their
 corresponding ids. (Default: \code{NULL})}
+
+\item{force}{\code{Logical scalar}. Whether the fetched resources should
+overwrite any previously cached files. (Default: \code{FALSE})}
 
 \item{verbose}{\code{Logical scalar}. Should messages be printed in the
 console. (Default: \code{TRUE})}
